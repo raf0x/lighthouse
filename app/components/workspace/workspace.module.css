@@ -219,3 +219,157 @@
   .followUpEmpty { display: block; }
   .followUpEmpty button { margin-top: 12px; }
 }
+
+
+/* Shared Live-inspired workspace chrome. Keep workflow geometry and controls intact. */
+.canvas { padding: 20px clamp(12px,3vw,42px) 32px; }
+.shell { max-width: 1500px; }
+:global(.lighthouse-workspace) .header {
+  color: var(--workspace-header-text);
+  border-bottom-color: var(--workspace-header-line);
+  margin-bottom: 0;
+  padding-bottom: 17px;
+}
+:global(.lighthouse-workspace) .brand { color: var(--workspace-header-text); }
+:global(.lighthouse-workspace) .nav {
+  gap: 3px;
+  padding: 4px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid var(--workspace-header-line);
+  border-radius: 30px;
+}
+:global(.lighthouse-workspace) .nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 13px;
+  font-size: 13px;
+  color: var(--workspace-header-text);
+  border-radius: 24px;
+}
+:global(.lighthouse-workspace) .nav a:hover {
+  background: rgba(255,255,255,.15);
+  color: #fff;
+}
+:global(.lighthouse-workspace) .nav a[aria-current="page"] {
+  color: #174c56;
+  background: #f8ffff;
+  box-shadow: 0 2px 7px rgba(9,35,43,.17);
+}
+:global(.lighthouse-workspace) .header .searchTrigger,
+:global(.lighthouse-workspace) .header :global(.theme-toggle) {
+  color: #f6ffff;
+  background: rgba(255,255,255,.10);
+  border: 1px solid var(--workspace-header-line);
+  border-radius: 24px;
+}
+:global(.lighthouse-workspace) .header .searchTrigger:hover,
+:global(.lighthouse-workspace) .header :global(.theme-toggle):hover {
+  background: rgba(255,255,255,.19);
+}
+:global(.lighthouse-workspace) .header :is(a,button):focus-visible { outline-color: #bdf7ee; }
+:global(.lighthouse-workspace) .pageHeading { padding: 27px 2px 22px; min-height: 120px; }
+:global(.lighthouse-workspace) .pageHeading h1 {
+  color: var(--workspace-header-text);
+  font-size: clamp(27px,3.1vw,43px);
+  font-weight: 530;
+  margin: 0 0 7px;
+}
+:global(.lighthouse-workspace) .pageHeading p { color: var(--workspace-header-muted); }
+:global(.lighthouse-workspace) .pageHeading > a {
+  color: #f6ffff;
+  padding: 8px 14px;
+  background: #285e68;
+  border: 1px solid var(--workspace-header-line);
+  border-radius: 24px;
+}
+:global(.lighthouse-workspace) .overview {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0 0 20px;
+}
+:global(.lighthouse-workspace) .overview > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 100px;
+  gap: 6px;
+  padding: 17px 19px;
+  border-radius: 15px;
+  border: 1px solid var(--workspace-header-line);
+  color: var(--workspace-header-text);
+  background: var(--workspace-kpi);
+  box-shadow: 0 5px 16px rgba(14,51,61,.08);
+}
+:global(.lighthouse-workspace) .overview strong {
+  font-size: clamp(27px,2.5vw,36px);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+:global(.lighthouse-workspace) .overview span { color: var(--workspace-header-muted); line-height: 1.45; }
+:global(.lighthouse-workspace) :is(.card,.directory,.valueSummary,.changes,.accountHeading,.latestChange) {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--workspace-radius);
+  box-shadow: var(--shadow-card);
+}
+:global(.lighthouse-workspace) .changes { padding: 24px; margin-top: 20px; }
+:global(.lighthouse-workspace) .accountHeading { padding: 20px; }
+:global(.lighthouse-workspace) .latestChange { padding: 20px; margin-top: 16px; }
+:global(.lighthouse-workspace) .accountDetail > .card + .card { margin-top: 16px; }
+:global(.lighthouse-workspace) .primary {
+  background: #116e70;
+  border-color: #116e70;
+  color: #fff;
+  border-radius: 10px;
+}
+:global(.lighthouse-workspace) .primary:hover { background: #0b5b5d; }
+:global(.lighthouse-workspace) .secondary { border-radius: 10px; }
+:global(.lighthouse-workspace) .valueSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+  gap: 20px;
+}
+:global(.lighthouse-workspace) .valueSummary > div { background: var(--surface-2); border-radius: 11px; padding: 16px; }
+:global(.lighthouse-workspace) .mobileBack {
+  color: var(--beam-300);
+  background: var(--surface-1);
+  padding-inline: 12px;
+  border-radius: 9px;
+}
+:global(.lighthouse-workspace) :is(.loading,.error) {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 15px;
+}
+:global(.lighthouse-workspace) .footer {
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  border-radius: 12px;
+}
+@media(max-width:1000px) {
+  :global(.lighthouse-workspace) .header { gap: 10px; }
+}
+@media(max-width:700px) {
+  .canvas { padding: 12px 12px 24px; }
+  :global(.lighthouse-workspace) .header { padding-bottom: 12px; }
+  :global(.lighthouse-workspace) .nav { gap: 1px; padding: 3px; }
+  :global(.lighthouse-workspace) .nav a { font-size: 11px; padding-inline: 3px; }
+  :global(.lighthouse-workspace) .pageHeading { padding: 20px 2px 16px; min-height: 0; }
+  :global(.lighthouse-workspace) .pageHeading h1 { font-size: 30px; }
+  :global(.lighthouse-workspace) .overview { gap: 7px; margin-bottom: 14px; }
+  :global(.lighthouse-workspace) .overview > div { min-height: 96px; padding: 11px 9px; border-radius: 12px; }
+  :global(.lighthouse-workspace) .overview strong { font-size: 27px; margin: 0; }
+  :global(.lighthouse-workspace) .overview span { font-size: 11px; }
+  :global(.lighthouse-workspace) :is(.card,.changes,.valueSummary,.latestChange,.accountHeading) { padding: 16px; border-radius: 13px; }
+  :global(.lighthouse-workspace) .valueSummary { gap: 10px; }
+}
+@media(max-width:360px) {
+  :global(.lighthouse-workspace) .nav a { font-size: 10px; }
+  :global(.lighthouse-workspace) .overview > div { padding: 10px 7px; }
+}
