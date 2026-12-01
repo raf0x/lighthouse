@@ -10,7 +10,7 @@ import {
   AudioLines, Compass, FilePenLine, Radar, ScanSearch, ShieldAlert, ShieldCheck, Network as NetworkIcon, Zap
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { accounts, bandColor, bandLabel, healthBand } from '@/app/lib/lighthouse';
+import { accounts, bandColor, bandLabel, calculateHealthScore, healthBand } from '@/app/lib/lighthouse';
 import styles from './live.module.css';
 import { caseIds, getStory, isCaseId, accountIdentity, isPreviousReviewPass, type CaseId, type AgentId } from '@/app/lib/live-stories';
 
@@ -56,6 +56,58 @@ function roleLabel(agent: Agent) {
 
 const positions = Object.fromEntries(agents.map(a => [a.id, a])) as Record<AgentId, Agent>;
 const totalArr = accounts.reduce((sum, account) => sum + account.arr, 0);
+const portfolioHealth = accounts.map(account => calculateHealthScore(account));
+const attentionAccounts = portfolioHealth.filter(score => score < 70).length;
+const seatTotals = accounts.reduce((sum, account) => ({
+  active: sum.active + account.seats_active, total: sum.total + account.seats_total,
+}), { active: 0, total: 0 });
+const seatCoverage = Math.round(seatTotals.active / seatTotals.total * 100);
+const portfolioBands = [
+  { label: 'Healthy', color: '#168d82', count: portfolioHealth.filter(score => score >= 70).length },
+  { label: 'Watch', color: '#c18a32', count: portfolioHealth.filter(score => score >= 50 && score < 70).length },
+  { label: 'High risk', color: '#d47b4d', count: portfolioHealth.filter(score => score >= 30 && score < 50).length },
+  { label: 'Critical', color: '#be5263', count: portfolioHealth.filter(score => score < 30).length },
+];
+const compactCurrency = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2,
+});
+const wholeNumber = new Intl.NumberFormat('en-US');
+
+function HealthDistribution() {
+  return <div className={styles.distributionTrack} aria-hidden="true">
+    {portfolioBands.filter(band => band.count > 0).map(band => <span key={band.label}
+      style={{ flexGrow: band.count, background: band.color }} />)}
+  </div>;
+}
+
+function PortfolioOverview({ pending }: { pending: number }) {
+  return (
+    <section className={styles.overviewMetrics} aria-label="Fictional sample portfolio summary">
+      <article className={styles.overviewMetric}>
+        <span className={styles.overviewLabel}><Activity size={17} aria-hidden="true" />Sample portfolio ARR</span>
+        <strong>{compactCurrency.format(totalArr)}</strong>
+        <small>{accounts.length} fictional accounts · annual recurring revenue</small>
+      </article>
+      <article className={styles.overviewMetric}>
+        <span className={styles.overviewLabel}><ShieldAlert size={17} aria-hidden="true" />Accounts needing attention</span>
+        <strong>{attentionAccounts}<small> / {accounts.length}</small></strong>
+        <HealthDistribution />
+        <small>Sample health below 70 / 100</small>
+      </article>
+      <article className={styles.overviewMetric}>
+        <span className={styles.overviewLabel}><AudioLines size={17} aria-hidden="true" />Seat utilization</span>
+        <strong>{seatCoverage}%</strong>
+        <div className={styles.utilizationTrack} aria-hidden="true"><span style={{ width: seatCoverage + '%' }} /></div>
+        <small>{wholeNumber.format(seatTotals.active)} of {wholeNumber.format(seatTotals.total)} sample seats</small>
+      </article>
+      <article className={styles.overviewMetric}>
+        <span className={styles.overviewLabel}><ShieldCheck size={17} aria-hidden="true" />Human review queue</span>
+        <strong>{String(pending).padStart(2, '0')}</strong>
+        <small>Scripted cases ready for local review · nothing sent</small>
+      </article>
+    </section>
+  );
+}
 
 function fmtClock(seconds: number) {
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
@@ -327,11 +379,12 @@ export default function LiveDashboard() {
         </header>
         <section className={styles.instrumentHeader} aria-label="Dashboard introduction">
           <div>
-            <h1>See the signals. <em>Before they become surprises.</em></h1>
-            <p>Seven simulated specialists. One human decision. Fictional accounts, scripted handoffs. <Link href="/demo" style={{ color: 'var(--beam-300)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Explore a saved real AI investigation →</Link></p>
+            <h1>{embedded ? <>See the signals. <em>Before they become surprises.</em></> : 'Customer intelligence overview'}</h1>
+            <p>Seven simulated specialists. One human decision. Fictional accounts, scripted handoffs. <Link href="/demo" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>Explore a saved real AI investigation →</Link></p>
           </div>
           <span className={styles.instrumentDisclosure}>SAMPLE DATA · SCRIPTED DEMO</span>
         </section>
+        {!embedded && <PortfolioOverview pending={queueCount} />}
         <section className={styles.dashboard} aria-label="Live intelligence simulation">
           <div className={styles.dashboardTop}>
             <div className={styles.titleGroup}><h2>Intelligence network</h2><span className={styles.currentCaseTag}>{account.name} · {scene.label}</span></div>
@@ -469,6 +522,24 @@ export default function LiveDashboard() {
               </section> : <div className={styles.railAwaiting}><ShieldCheck size={16} aria-hidden="true" /><span>A person reviews the case after its scripted brief. Nothing is sent.</span></div>}
             </aside>
           </div>
+          {!embedded && <section className={styles.insightGrid} aria-label="Sample portfolio and account evidence">
+            <article className={styles.insightCard}>
+              <div className={styles.insightHeading}><span className={styles.insightIcon}><Radar size={18} aria-hidden="true" /></span><div><h3>Portfolio health</h3><p>{accounts.length} fictional accounts · rule-based scores</p></div></div>
+              <HealthDistribution />
+              <dl className={styles.bandLegend}>
+                {portfolioBands.map(band => <div key={band.label}><dt><span style={{ background: band.color }} aria-hidden="true" />{band.label}</dt><dd>{band.count}</dd></div>)}
+              </dl>
+              <p className={styles.insightNote}>Sample health is an attention aid, not a calibrated churn probability.</p>
+              <Link className={styles.insightLink} href="/portfolio">Explore portfolio <ArrowRight size={14} aria-hidden="true" /></Link>
+            </article>
+            <article className={styles.insightCard}>
+              <div className={styles.insightHeading}><span className={styles.insightIcon}><Activity size={18} aria-hidden="true" /></span><div><h3>Account engagement</h3><p>{account.name} · five fictional periods</p></div></div>
+              <div className={styles.engagementValue}><strong>{wholeNumber.format(chartValues.at(-1) ?? 0)}</strong><span>monthly active users</span><b data-positive={scene.change >= 0}>{scene.change > 0 ? '+' : ''}{scene.change}%</b></div>
+              <div className={styles.engagementChart}><Sparkline values={chartValues} color={scene.change >= 0 ? '#168d82' : '#d47b4d'} /></div>
+              <div className={styles.engagementPeriods} aria-label="Sample monthly active users by period">{chartValues.map((value, index) => <span key={index}><small>P{index + 1}</small><strong>{value}</strong></span>)}</div>
+              <p className={styles.insightNote}>Historical example observations, not real-time usage.</p>
+            </article>
+          </section>}
           <details className={styles.caseHistory}>
             <summary>Case history &amp; evidence <span>Explore all six stages and sample usage</span></summary>
             <div className={styles.historyContents}>

@@ -168,3 +168,67 @@ body {
   background: var(--bg-base);
   -webkit-font-smoothing: antialiased;
 }
+
+
+/* Approved Live dashboard identity, shared by the operational workspaces.
+   Keep semantic status tokens, storage behavior and the compact Live embed independent. */
+.lighthouse-workspace {
+  --workspace-gradient: linear-gradient(180deg,#194858 0,#285f6b 250px,#c6e3df 420px,#edf4f3 640px);
+  --workspace-kpi: #285e68;
+  --workspace-header-text: #f6ffff;
+  --workspace-header-muted: #e0f0f0;
+  --workspace-header-line: rgba(255,255,255,.28);
+  --workspace-radius: 17px;
+  --surface-1: #f9fcfc;
+  --surface-2: #e6f2f1;
+  --surface-3: #d4e9e6;
+  --surface-inset: #f1f8f7;
+  --border-subtle: #d6e5e5;
+  --border-default: #b7d3d1;
+  --border-strong: #80aaa8;
+  --fg-1: #17363e;
+  --fg-2: #294b53;
+  --fg-3: #44636a;
+  --fg-4: #4c6970;
+  --beam-300: #116e70;
+  --beam-400: #137d7d;
+  --beam-500: #116e70;
+  --agent-bg: rgba(17,110,112,.08);
+  --agent-line: rgba(17,110,112,.30);
+  --agent-active-fg: #116e70;
+  --shadow-card: 0 8px 24px rgba(24,67,72,.075);
+}
+:root[data-theme="dark"] .lighthouse-workspace {
+  --workspace-gradient: linear-gradient(180deg,#122e3c 0,#204c56 250px,#142d39 460px,#0d1b28 660px);
+  --workspace-kpi: #254752;
+  --surface-1: #132b35;
+  --surface-2: #203e46;
+  --surface-3: #2b4c55;
+  --surface-inset: #10242e;
+  --border-subtle: #365460;
+  --border-default: #476975;
+  --border-strong: #668a96;
+  --fg-1: #f0f8fa;
+  --fg-2: #d3e6ea;
+  --fg-3: #a9c5cd;
+  --fg-4: #b0cbd1;
+  --beam-300: #88dfd0;
+  --beam-400: #73cdbf;
+  --beam-500: #116e70;
+  --agent-bg: rgba(136,223,208,.10);
+  --agent-line: rgba(136,223,208,.30);
+  --agent-active-fg: #e9f9f6;
+  --shadow-card: 0 10px 24px rgba(0,0,0,.14);
+}
+.app-canvas.lighthouse-workspace {
+  background: var(--workspace-gradient);
+  color: var(--fg-1);
+}
+@media (max-width:700px) {
+  .lighthouse-workspace {
+    --workspace-gradient: linear-gradient(180deg,#194858 0,#285f6b 325px,#c6e3df 515px,#edf4f3 720px);
+  }
+  :root[data-theme="dark"] .lighthouse-workspace {
+    --workspace-gradient: linear-gradient(180deg,#122e3c 0,#204c56 325px,#142d39 515px,#0d1b28 720px);
+  }
+}

@@ -1820,3 +1820,295 @@
 
 /* Keep all destinations visible on narrow screens. */
 @media(max-width:560px){.nav{gap:2px}.nav a{font-size:11px;padding:12px 4px;min-height:44px;white-space:nowrap}}
+
+
+/* Live portfolio overview. Only the full dashboard adopts this treatment;
+   the network-first portfolio embed retains its established composition. */
+.shell:not([data-embed="true"]) {
+  --overview-surface: #f9fcfc;
+  --overview-shadow: 0 8px 24px rgba(24, 67, 72, .075);
+  --overview-rule: #d6e5e5;
+  --overview-teal: #116e70;
+  --overview-tint: #e6f2f1;
+  background: linear-gradient(180deg, #194858 0, #347c83 205px, #c6e3df 410px, #e7f1ef 650px, #edf4f3 100%);
+  color: var(--ink);
+}
+.shell[data-mode="dark"]:not([data-embed="true"]) {
+  --overview-surface: #132b35;
+  --overview-shadow: 0 10px 24px rgba(0, 0, 0, .14);
+  --overview-rule: #365460;
+  --overview-teal: #88dfd0;
+  --overview-tint: #203e46;
+  background: linear-gradient(180deg, #122e3c 0, #204c56 210px, #142d39 455px, #0d1b28 100%);
+}
+.shell:not([data-embed="true"]) .ambient { display: none; }
+.shell:not([data-embed="true"]) .frame {
+  max-width: 1500px;
+  padding-inline: clamp(12px, 3vw, 42px);
+}
+.shell:not([data-embed="true"]) .topbar {
+  border-bottom-color: rgba(255,255,255,.2);
+  color: #fff;
+}
+.shell:not([data-embed="true"]) .brand,
+.shell:not([data-embed="true"]) .brand small,
+.shell:not([data-embed="true"]) .topStatus,
+.shell:not([data-embed="true"]) .dividerText { color: #edfafa; }
+.shell:not([data-embed="true"]) .nav {
+  gap: 3px;
+  padding: 4px;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 30px;
+}
+.shell:not([data-embed="true"]) .nav a {
+  color: #edfafa;
+  border-radius: 24px;
+}
+.shell:not([data-embed="true"]) .nav a[aria-current="page"] {
+  background: #f8ffff;
+  color: #174c56;
+  box-shadow: 0 2px 7px rgba(9,35,43,.17);
+}
+.shell:not([data-embed="true"]) .nav a:hover:not([aria-current="page"]) {
+  background: rgba(255,255,255,.14);
+  color: white;
+}
+.shell:not([data-embed="true"]) .themeButton {
+  background: rgba(255,255,255,.10);
+  color: #fff;
+  border-color: rgba(255,255,255,.30);
+  border-radius: 24px;
+}
+.shell:not([data-embed="true"]) .instrumentHeader {
+  display: flex;
+  color: #fff;
+  padding: 27px 2px 21px;
+}
+.shell:not([data-embed="true"]) .instrumentHeader h1 {
+  font-size: clamp(27px, 3.1vw, 43px);
+  font-weight: 530;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+.shell:not([data-embed="true"]) .instrumentHeader p,
+.shell:not([data-embed="true"]) .instrumentHeader a,
+.shell:not([data-embed="true"]) .instrumentDisclosure {
+  color: #effafa;
+}
+.shell:not([data-embed="true"]) .instrumentHeader p {
+  max-width: 790px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.shell:not([data-embed="true"]) .instrumentDisclosure {
+  border-color: rgba(255,255,255,.35);
+  background: rgba(15,52,62,.22);
+  border-radius: 20px;
+}
+.overviewMetrics {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.overviewMetric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 132px;
+  gap: 8px;
+  padding: 17px 18px;
+  color: #f6ffff;
+  background: #285e68;
+  border: 1px solid rgba(255,255,255,.23);
+  border-radius: 15px;
+  box-shadow: 0 5px 16px rgba(14,51,61,.08);
+}
+.shell[data-mode="dark"] .overviewMetric { background: #254752; }
+.overviewLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.overviewLabel svg { flex: none; color: #bde9e4; }
+.overviewMetric > strong {
+  font-size: clamp(26px, 2.5vw, 37px);
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  line-height: 1.13;
+}
+.overviewMetric > strong small { font-size: 17px; font-weight: 450; letter-spacing: -.025em; }
+.overviewMetric > small {
+  color: #e0f0f0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.distributionTrack,.utilizationTrack {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  gap: 2px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.24);
+}
+.distributionTrack span { display: block; flex-basis: 0; min-width: 0; }
+.utilizationTrack span { display: block; background: #8fdbcf; border-radius: inherit; }
+.shell:not([data-embed="true"]) .dashboard {
+  padding: 16px;
+  background: var(--overview-tint);
+  border: 1px solid var(--overview-rule);
+  border-radius: 20px;
+  box-shadow: var(--overview-shadow);
+}
+.shell:not([data-embed="true"]) .dashboard:before { display: none; }
+.shell:not([data-embed="true"]) .dashboardTop { padding: 3px 3px 11px; }
+.shell:not([data-embed="true"]) .titleGroup h2 { font-size: 21px; font-weight: 650; letter-spacing: -.035em; }
+.shell:not([data-embed="true"]) .currentCaseTag { font-size: 12px; }
+.shell:not([data-embed="true"]) .stickyControls {
+  border-color: var(--overview-rule);
+  border-radius: 12px;
+  background: var(--overview-surface);
+  box-shadow: 0 4px 12px rgba(12,46,55,.06);
+}
+.shell:not([data-embed="true"]) .instrumentGrid { gap: 14px; }
+.shell:not([data-embed="true"]) .instrumentStage,
+.shell:not([data-embed="true"]) .railAccounts,
+.shell:not([data-embed="true"]) .railSignals,
+.shell:not([data-embed="true"]) .railReview,
+.shell:not([data-embed="true"]) .railAwaiting,
+.insightCard {
+  min-width: 0;
+  background: var(--overview-surface);
+  border: 1px solid var(--overview-rule);
+  border-radius: 17px;
+  box-shadow: var(--overview-shadow);
+}
+.shell:not([data-embed="true"]) .instrumentRail { gap: 12px; }
+.shell:not([data-embed="true"]) .railAccounts,
+.shell:not([data-embed="true"]) .railSignals,
+.shell:not([data-embed="true"]) .railReview,
+.shell:not([data-embed="true"]) .railAwaiting { padding: 16px; }
+.shell:not([data-embed="true"]) .railHeading strong { font-size: 14px; }
+.shell:not([data-embed="true"]) .railAccount[data-current="true"] {
+  background: var(--overview-tint);
+  border-radius: 7px;
+}
+.shell:not([data-embed="true"]) .railAccount:hover { background: var(--overview-tint); }
+.shell:not([data-embed="true"]) .railReview,
+.shell:not([data-embed="true"]) .railAwaiting {
+  background: linear-gradient(145deg,#194956,#245f68);
+  color: #f6ffff;
+  border-color: #315f69;
+}
+.shell:not([data-embed="true"]) .railReview .railHeading small,
+.shell:not([data-embed="true"]) .railReview .reviewProvenance,
+.shell:not([data-embed="true"]) .railReview .reviewCaseName,
+.shell:not([data-embed="true"]) .railReview .reviewBrief,
+.shell:not([data-embed="true"]) .railAwaiting { color: #e6f5f5; }
+.shell:not([data-embed="true"]) .railReview .reviewButton:not(:disabled) {
+  background: #f6fcfc;
+  color: #174c56;
+  border-color: #e2f1ef;
+}
+.shell:not([data-embed="true"]) .railReview .reviewButton:disabled {
+  background: #dcebe9;
+  color: #395c61;
+  border-color: #b5cdca;
+}
+.shell:not([data-embed="true"]) .stageHeadline h3 {
+  font-family: var(--font-geist),Geist,system-ui,sans-serif;
+  font-weight: 610;
+  letter-spacing: -.04em;
+}
+.shell[data-mode="light"]:not([data-embed="true"]) .desktopNetwork .network {
+  background: radial-gradient(ellipse at 50% 48%, #e6f4f1 0, #f9fcfc 70%);
+}
+.insightGrid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+  gap: 14px;
+  margin-top: 14px;
+}
+.insightCard { padding: 20px; }
+.insightHeading { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.insightIcon {
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--overview-tint);
+  color: var(--overview-teal);
+}
+.insightHeading h3 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.015em; }
+.insightHeading p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+.insightCard .distributionTrack { height: 15px; background: var(--overview-tint); margin-block: 15px; }
+.bandLegend { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 18px; margin: 16px 0; }
+.bandLegend > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--overview-rule); padding-bottom: 8px; }
+.bandLegend dt { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.bandLegend dt span { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.bandLegend dd { margin: 0; font-size: 15px; font-weight: 650; }
+.insightNote { margin: 14px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.shell .insightLink { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 7px; color: var(--overview-teal); font-size: 12px; font-weight: 650; }
+.engagementValue { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.engagementValue > strong { font-size: 29px; letter-spacing: -.045em; font-weight: 550; font-variant-numeric: tabular-nums; }
+.engagementValue > span { font-size: 12px; color: var(--muted); }
+.engagementValue > b { margin-left: auto; font-size: 13px; color: var(--high-fg); }
+.engagementValue > b[data-positive="true"] { color: var(--healthy-fg); }
+.engagementChart { position: relative; height: 73px; margin: 10px 2px 3px; background: repeating-linear-gradient(to bottom, transparent 0, transparent 23px,var(--overview-rule) 24px); }
+.engagementChart .spark { position: static; width: 100%; height: 100%; opacity: 1; }
+.engagementPeriods { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; margin-top: 6px; }
+.engagementPeriods span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.engagementPeriods small { font-size: 10px; color: var(--muted); }
+.engagementPeriods strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+.shell:not([data-embed="true"]) .caseHistory { margin-top: 14px; padding-inline: 14px; background: var(--overview-surface); border: 1px solid var(--overview-rule); border-radius: 12px; }
+@media(min-width:1101px) {
+  .shell:not([data-embed="true"]) .instrumentGrid { grid-template-columns: minmax(0,1fr) minmax(264px,302px); }
+}
+@media(max-width:1000px) {
+  .shell:not([data-embed="true"]) .instrumentHeader { align-items: flex-start; gap: 12px; }
+  .overviewMetrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .overviewMetric { min-height: 112px; }
+}
+@media(max-width:699px) {
+  .shell:not([data-embed="true"]) { background: linear-gradient(180deg,#194858 0,#286471 360px,#c6e3df 700px,#edf4f3 1150px); }
+  .shell[data-mode="dark"]:not([data-embed="true"]) { background: linear-gradient(180deg,#122e3c 0,#204c56 365px,#142d39 690px,#0d1b28 100%); }
+  .shell:not([data-embed="true"]) .instrumentHeader { display: block; padding: 19px 2px 14px; }
+  .shell:not([data-embed="true"]) .instrumentHeader h1 { font-size: clamp(25px,7vw,32px); }
+  .shell:not([data-embed="true"]) .instrumentHeader p { font-size: 12px; }
+  .shell:not([data-embed="true"]) .nav a { padding-inline: 3px; }
+  .shell:not([data-embed="true"]) .instrumentDisclosure { margin-top: 10px; }
+  .overviewMetrics { gap: 8px; margin-bottom: 12px; }
+  .overviewMetric { min-height: 115px; padding: 12px 10px; border-radius: 12px; gap: 6px; }
+  .overviewLabel { font-size: 11px; gap: 5px; }
+  .overviewLabel svg { width: 14px; height: 14px; }
+  .overviewMetric > strong { font-size: 28px; }
+  .overviewMetric > small { font-size: 10px; }
+  .shell:not([data-embed="true"]) .dashboard { padding: 8px; border-radius: 15px; }
+  .shell:not([data-embed="true"]) .instrumentGrid { gap: 9px; }
+  .shell:not([data-embed="true"]) .instrumentStage { border-radius: 12px; }
+  .shell:not([data-embed="true"]) .titleGroup h2 { font-size: 17px; }
+  .shell:not([data-embed="true"]) .railAccounts,
+  .shell:not([data-embed="true"]) .railSignals,
+  .shell:not([data-embed="true"]) .railReview,
+  .shell:not([data-embed="true"]) .railAwaiting { padding: 14px; border-radius: 12px; }
+  .shell:not([data-embed="true"]) .railSignals { display: block; }
+  .insightGrid { grid-template-columns: minmax(0,1fr); gap: 9px; margin-top: 9px; }
+  .insightCard { padding: 15px; border-radius: 12px; }
+}
+@media(max-width:350px) {
+  .overviewMetric { padding: 10px 8px; }
+  .overviewLabel { font-size: 10px; }
+  .overviewMetric > strong { font-size: 25px; }
+  .bandLegend { gap: 10px; }
+}

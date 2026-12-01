@@ -327,8 +327,8 @@ export default function OperationsWorkspace() {
     setTab('Message drafts');
     window.document.getElementById('case-panel')?.scrollIntoView({ block: 'start' });
   }
-  if (loaded && searchParams.get('case') && !allCases.some(c => c.id === searchParams.get('case'))) return <div className={`app-canvas ${styles.canvas}`}><div className={styles.frame}><Header /><main className={styles.startState}><h1>Case not available</h1><p>This case may have been removed or saved on another device.</p><Link className={styles.primary} href="/operations">Choose a case <ArrowRight size={15} /></Link></main></div></div>;
-  return <div className={`app-canvas ${styles.canvas}`}>
+  if (loaded && searchParams.get('case') && !allCases.some(c => c.id === searchParams.get('case'))) return <div className={`app-canvas lighthouse-workspace ${styles.canvas}`}><div className={styles.frame}><Header /><main className={styles.startState}><h1>Case not available</h1><p>This case may have been removed or saved on another device.</p><Link className={styles.primary} href="/operations">Choose a case <ArrowRight size={15} /></Link></main></div></div>;
+  return <div className={`app-canvas lighthouse-workspace ${styles.canvas}`}>
     <div className={styles.frame}>
       <Header accounts={accounts} operations />
       <main>
